@@ -1,0 +1,1 @@
+export type Item={_id:string;name:string;category:string;neck:string;sleeve:string;fabric:string;description:string;image:string;nameHi?:string;categoryHi?:string;neckHi?:string;back?:string;backHi?:string;sleeveHi?:string;fabricHi?:string;descriptionHi?:string;work?:string;workHi?:string;backImage?:string;sleeveImage?:string};

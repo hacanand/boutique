@@ -1,0 +1,1 @@
+import {catalogue} from '@/lib/catalogue';import Gallery from '@/components/gallery';export const dynamic='force-dynamic';export default async function Page(){return <Gallery designs={await catalogue()}/>}

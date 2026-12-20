@@ -1,0 +1,1 @@
+import {isAdmin} from '@/lib/auth';import {catalogue} from '@/lib/catalogue';import Admin from '@/components/admin';export const dynamic='force-dynamic';export default async function Page(){const ok=await isAdmin();return <Admin authorized={ok} designs={ok?await catalogue():[]}/>}

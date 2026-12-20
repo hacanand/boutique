@@ -1,0 +1,2 @@
+import {LanguageProvider} from '@/components/language';
+import './globals.css';import type {Metadata} from 'next';import {Install} from '@/components/install';export const metadata:Metadata={title:'सखी बुटीक',description:'Explore our tailoring designs',manifest:'/manifest.webmanifest',appleWebApp:{capable:true,title:'Boutique'}};export default function Layout({children}:{children:React.ReactNode}){return <html lang="hi"><body><LanguageProvider><Install/>{children}</LanguageProvider></body></html>}
