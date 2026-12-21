@@ -25,3 +25,14 @@ Admin can type any category or select an existing one, with optional Hindi trans
 Violet, magenta and coral artwork and theme-aware surfaces, a dark purple desktop sidebar, redesigned mobile navigation, catalogue filters and photo cards, gallery detail and Settings layouts, and route-specific skeletons. Existing images, database schema, and admin API are retained.
 
 Validation: production build and TypeScript checks passed using Node.js 24. Chromium smoke tests passed for the demo catalogue at 1440×1000 and 390×844, onboarding dismissal, English/Hindi switching, dark mode, searching, and the design gallery. The live database, Cloudinary uploads and actual PWA installation require deployment credentials and were not tested.
+
+## V14 admin dashboard
+Use Settings → Admin Dashboard, or open /admin. Set ADMIN_PASSWORD and a stable random SESSION_SECRET (at least 32 characters) in .env.local. Use HTTPS in production. The default session lasts 8 hours. The optional trusted-device checkbox extends it to 30 days. View catalogue keeps the session. Return via Admin in the catalogue header or via Settings. Sign out removes the session cookie in this browser. Anyone using the same browser profile can access admin while signed in.
+Without MONGODB_URI and CLOUDINARY_URL, the dashboard shows a read-only collection. Set both for design management. Rebuild and restart after changing production configuration.
+
+## V15 — Flexible photo galleries
+Use Add photos to select one or several images, then repeat to add more. Use the arrows to arrange the front, back and detail views in the first three positions. Existing images count toward the minimum. Older designs with fewer than three remain visible but require three to save changes. Additional photos appear after the first three. New files must be JPEG, PNG or WebP, at most 5 MiB each. There is no fixed gallery count limit. Each save uses one multipart request, so deployment body-size and timeout limits apply.
+The API accepts ordered, repeated photos fields (files or retained URLs belonging to the current design). The original three MongoDB fields remain readable. Additional URLs and private asset IDs use extraImages and extraImageIds. No migration required.
+
+## V16 — One design name
+Enter a single design name in Hindi or English. New and renamed designs display the entered name in both interface languages. Previously saved Hindi translations remain stored. Older designs retain their translated display until renamed. Other bilingual fields are unchanged.

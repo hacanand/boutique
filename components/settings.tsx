@@ -32,9 +32,9 @@ export default function SettingsPage(){
         <Button variant="ghost" className="w-full justify-start" onClick={()=>window.dispatchEvent(new Event('boutique-onboarding'))}><BookOpen size={20}/>{t('ऐप उपयोग गाइड','App introduction')}<ChevronRight className="ml-auto" size={18}/></Button>
         <Button variant="ghost" className="w-full justify-start" onClick={()=>window.dispatchEvent(new Event('boutique-install'))}><Download size={20}/>{t('ऐप इंस्टॉल करें','Install app')}<ChevronRight className="ml-auto" size={18}/></Button>
         <Button asChild variant="ghost" className="w-full justify-start">
-          <Link href="/admin" prefetch={false}>
+          <a href="/admin">
             <ShieldCheck size={20} aria-hidden="true"/>{t("एडमिन डैशबोर्ड","Admin Dashboard")}<ChevronRight className="ml-auto" size={18} aria-hidden="true"/>
-          </Link>
+          </a>
         </Button>
       </Card>
     </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import {useRef,useState} from 'react';
+import {useRef,useState,useEffect} from 'react';
 import Link from 'next/link';
 import {ArrowLeft,ChevronLeft,ChevronRight,Maximize2,X,Share2,Settings} from 'lucide-react';
 import {Button} from './ui/button';
@@ -11,7 +11,12 @@ export default function Detail({item:d}:{item:Item}){
   const {hi,t}=useLanguage();
   const [idx,I]=useState(0),[zoom,Z]=useState(false),[shared,S]=useState(false);
   const start=useRef(0);
-  const views=[{src:d.image,label:t('सामने','Front')},{src:d.backImage,label:t('पीछे','Back')},{src:d.sleeveImage,label:t('डिज़ाइन की बारीकी','Detail view')}].filter(v=>v.src);
+  const views=[{src:d.image,label:t('सामने','Front')},{src:d.backImage,label:t('पीछे','Back')},{src:d.sleeveImage,label:t('डिज़ाइन की बारीकी','Detail view')} ,...(d.extraImages||[]).map((src,i)=>({src,label:t('फ़ोटो ','Photo ')+(i+4)}))].filter(v=>v.src);
+  const strip=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const bar=strip.current,thumb=bar?.children[idx] as HTMLElement|undefined;
+    if(bar&&thumb)bar.scrollLeft=thumb.offsetLeft-(bar.clientWidth-thumb.offsetWidth)/2;
+  },[idx]);
   const move=(n:number)=>I(i=>(i+n+views.length)%views.length);
   const val=(k:'category'|'name'|'neck'|'back'|'sleeve'|'fabric'|'work'|'description')=>hi?d[`${k}Hi`]||d[k]||'—':d[k]||'—';
   const labels={category:t('श्रेणी','Category'),neck:t('सामने का गला','Front neck'),back:t('पीछे का गला','Back neck'),sleeve:t('आस्तीन','Sleeve'),fabric:t('कपड़ा','Fabric'),work:t('सजावट','Decoration')};
@@ -39,8 +44,8 @@ export default function Detail({item:d}:{item:Item}){
           <span className="absolute bottom-3 left-3 rounded-full bg-black/70 text-white px-3 py-1 text-sm" aria-live="polite">{idx+1} / {views.length}</span>
         </div>
         <p className="text-center text-sm py-3 text-muted-foreground">{views[idx].label}{views.length>1&&' · '+t('अन्य फोटो देखें','Explore other views')}</p>
-        <div className="flex justify-center gap-2">
-          {views.map((v,i)=><button key={i} aria-pressed={idx===i} onClick={()=>I(i)} className={'view-thumb '+(idx===i?'active-thumb':'')}><img src={v.src} alt=""/><span>{v.label}</span></button>)}
+        <div ref={strip} className="photo-strip">
+          {views.map((v,i)=><button key={i} aria-pressed={idx===i} onClick={()=>I(i)} className={'view-thumb '+(idx===i?'active-thumb':'')}><img loading="lazy" src={v.src} alt=""/><span>{v.label}</span></button>)}
         </div>
       </section>
       <section className="p-5 sm:p-7">

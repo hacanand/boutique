@@ -1,3 +1,4 @@
+import './admin.css';
 import {AppNavigation} from '@/components/app-navigation';
 import {ThemeProvider} from 'next-themes';import {Onboarding} from '@/components/onboarding';
 import {LanguageProvider} from '@/components/language';

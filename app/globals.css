@@ -135,3 +135,9 @@
 .settings-icon{width:40px;height:40px;display:grid;place-items:center;background:hsl(var(--accent));color:hsl(var(--primary));border-radius:13px;}
 .setting-choice{display:flex;justify-content:space-between;align-items:center;min-height:49px;padding:12px 14px;border:1px solid hsl(var(--border));border-radius:12px;cursor:pointer;font-size:14px;}
 .setting-choice.chosen{border-color:hsl(var(--primary));background:hsl(var(--accent));color:hsl(var(--accent-foreground));}
+.photo-strip{position:relative;display:flex;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:thin;padding:4px}
+.photo-strip .view-thumb{flex-shrink:0}
+.photo-strip .view-thumb:first-child{margin-inline-start:auto}
+.photo-strip .view-thumb:last-child{margin-inline-end:auto}
+.detail-grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.detail-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}

@@ -1,4 +1,5 @@
 'use client';
+import {AdminShortcut} from './admin-shortcut';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -32,6 +33,7 @@ export default function Gallery({ designs }: { designs: Item[] }) {
           <span className="brand-mark lg:hidden"><Flower2 size={23}/></span>
           <h1 className="text-xl font-bold">{t('डिज़ाइनर बुटीक', 'Designer Boutique')}</h1>
         </div>
+        <AdminShortcut/>
         <Button asChild variant="ghost" className="icon-button" aria-label={t('सेटिंग्स', 'Settings')}>
           <Link href="/settings"><Settings size={21}/></Link>
         </Button>
