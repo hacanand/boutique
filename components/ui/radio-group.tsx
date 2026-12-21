@@ -1,0 +1,4 @@
+'use client';
+import * as React from 'react';import * as R from '@radix-ui/react-radio-group';import {Circle} from 'lucide-react';import {cn} from '@/lib/utils';
+export const RadioGroup=React.forwardRef<React.ElementRef<typeof R.Root>,React.ComponentPropsWithoutRef<typeof R.Root>>(({className,...props},ref)=><R.Root ref={ref} className={cn('grid gap-3',className)} {...props}/>);RadioGroup.displayName='RadioGroup';
+export const RadioGroupItem=React.forwardRef<React.ElementRef<typeof R.Item>,React.ComponentPropsWithoutRef<typeof R.Item>>(({className,...props},ref)=><R.Item ref={ref} className={cn('aspect-square h-5 w-5 rounded-full border border-primary text-primary focus-visible:ring-2 focus-visible:ring-ring',className)} {...props}><R.Indicator className="flex items-center justify-center"><Circle className="h-3 w-3 fill-current"/></R.Indicator></R.Item>);RadioGroupItem.displayName='RadioGroupItem';

@@ -1,1 +1,1 @@
-module.exports={content:["./app/**/*.{ts,tsx}","./components/**/*.{ts,tsx}"],theme:{extend:{}},plugins:[]}
+module.exports={darkMode:'class',content:['./app/**/*.{ts,tsx}','./components/**/*.{ts,tsx}'],theme:{extend:{colors:Object.fromEntries(['background','foreground','card','border','input','primary','primary-foreground','muted','muted-foreground','accent','accent-foreground','ring'].map(k=>[k,`hsl(var(--${k}) / <alpha-value>)`]))}},plugins:[]}

@@ -1,3 +1,62 @@
 'use client';
-import {useRef,useState} from 'react';import Link from 'next/link';import {ArrowLeft,ChevronLeft,ChevronRight,Maximize2,X,Share2} from 'lucide-react';import {useLanguage} from './language';import type {Item} from '@/lib/item';
-export default function Detail({item:d}:{item:Item}){const {hi,t,toggle}=useLanguage();const [idx,I]=useState(0),[zoom,Z]=useState(false),[shared,S]=useState(false);const start=useRef(0);const views=[{src:d.image,label:t('सामने','Front')},{src:d.backImage,label:t('पीछे','Back')},{src:d.sleeveImage,label:t('कंधा और आस्तीन','Shoulder & sleeve')}].filter(v=>v.src);const move=(n:number)=>I(i=>(i+n+views.length)%views.length);const val=(k:'name'|'neck'|'back'|'sleeve'|'fabric'|'description')=>hi?d[`${k}Hi`]||d[k]||'—':d[k]||'—';return <main className="app-shell detail-shell"><header className="app-header"><Link href="/" aria-label={t('वापस','Back')} className="icon-button"><ArrowLeft/></Link><strong>{t('डिज़ाइन विवरण','Design details')}</strong><button className="pill" onClick={toggle}>{t('EN','हिंदी')}</button></header><div className="detail-grid"><section><div className="photo-stage" onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const delta=e.changedTouches[0].clientX-start.current;if(Math.abs(delta)>45)move(delta<0?1:-1)}}><img key={views[idx].src} src={views[idx].src} alt={views[idx].label} className="detail-photo"/><button className="photo-control left-3" aria-label={t('पिछला','Previous')} onClick={()=>move(-1)}><ChevronLeft/></button><button className="photo-control right-3" aria-label={t('अगला','Next')} onClick={()=>move(1)}><ChevronRight/></button><button className="absolute bottom-3 right-3 icon-button bg-white" aria-label={t('बड़ा देखें','Enlarge')} onClick={()=>Z(true)}><Maximize2/></button><span className="absolute bottom-3 left-3 rounded-full bg-black/70 text-white px-3 py-1 text-sm">{idx+1} / {views.length}</span></div><p className="text-center text-sm py-2">{views[idx].label} · {t('स्वाइप करें','Swipe to explore')}</p><div className="flex justify-center gap-2 px-4">{views.map((v,i)=><button key={i} aria-pressed={idx===i} onClick={()=>I(i)} className={`rounded-xl p-1 text-xs ${idx===i?'ring-2 ring-rose-900':''}`}><img src={v.src} alt="" className="w-20 h-20 object-contain rounded-lg bg-[#f4eae0]"/>{v.label}</button>)}</div></section><section className="p-5"><div className="flex items-start justify-between gap-3"><h1 className="font-serif text-3xl">{val('name')}</h1><button className="icon-button border" aria-label={t('शेयर','Share')} onClick={async()=>{try{if(navigator.share)await navigator.share({title:val('name'),url:location.href});else{await navigator.clipboard.writeText(location.href);S(true)}}catch{}}}><Share2/></button></div>{shared&&<p role="status">{t('लिंक कॉपी हुआ','Link copied')}</p>}<p className="text-sm text-stone-500 mt-2">{t('डिज़ाइन नंबर','Design ID')}: {d._id}</p><h2 className="font-semibold mt-6">{t('डिज़ाइन के बारे में','About this design')}</h2><p className="mt-2 leading-relaxed">{val('description')}</p><dl className="mt-5">{(['neck','back','sleeve','fabric'] as const).map((k,i)=><div key={k} className="flex justify-between gap-4 border-b py-3"><dt>{hi?['सामने का गला','पीछे का गला','आस्तीन','कपड़ा'][i]:['Front neck','Back neck','Sleeve','Fabric'][i]}</dt><dd className="font-semibold text-right">{val(k)}</dd></div>)}</dl></section></div>{zoom&&<div role="dialog" aria-modal="true" className="fixed inset-0 z-[70] bg-black flex flex-col" onKeyDown={e=>{if(e.key==='Escape')Z(false)}}><button autoFocus className="self-end text-white p-5" aria-label={t('बंद करें','Close')} onClick={()=>Z(false)}><X/></button><div className="flex-1 overflow-auto"><img src={views[idx].src} alt={views[idx].label} className="min-w-full w-[150%] max-w-none object-contain"/></div></div>}</main>}
+
+import {useRef,useState} from 'react';
+import Link from 'next/link';
+import {ArrowLeft,ChevronLeft,ChevronRight,Maximize2,X,Share2,Settings} from 'lucide-react';
+import {Button} from './ui/button';
+import {useLanguage} from './language';
+import type {Item} from '@/lib/item';
+
+export default function Detail({item:d}:{item:Item}){
+  const {hi,t}=useLanguage();
+  const [idx,I]=useState(0),[zoom,Z]=useState(false),[shared,S]=useState(false);
+  const start=useRef(0);
+  const views=[{src:d.image,label:t('सामने','Front')},{src:d.backImage,label:t('पीछे','Back')},{src:d.sleeveImage,label:t('डिज़ाइन की बारीकी','Detail view')}].filter(v=>v.src);
+  const move=(n:number)=>I(i=>(i+n+views.length)%views.length);
+  const val=(k:'category'|'name'|'neck'|'back'|'sleeve'|'fabric'|'work'|'description')=>hi?d[`${k}Hi`]||d[k]||'—':d[k]||'—';
+  const labels={category:t('श्रेणी','Category'),neck:t('सामने का गला','Front neck'),back:t('पीछे का गला','Back neck'),sleeve:t('आस्तीन','Sleeve'),fabric:t('कपड़ा','Fabric'),work:t('सजावट','Decoration')};
+  async function share(){
+    try {
+      if(navigator.share)await navigator.share({title:val('name'),url:location.href});
+      else {await navigator.clipboard.writeText(location.href);S(true);}
+    }catch{}
+  }
+  return <main className="app-shell detail-shell">
+    <header className="app-header">
+      <Button asChild variant="ghost" className="icon-button"><Link href="/" aria-label={t('वापस','Back')}><ArrowLeft/></Link></Button>
+      <strong>{t('डिज़ाइन विवरण','Design details')}</strong>
+      <Button asChild variant="ghost" className="icon-button"><Link href="/settings" aria-label={t('सेटिंग्स','Settings')}><Settings/></Link></Button>
+    </header>
+    <div className="detail-grid">
+      <section>
+        <div className="photo-stage" tabIndex={0} aria-label={t('डिज़ाइन की तस्वीरें','Design photo gallery')} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}}} onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const delta=e.changedTouches[0].clientX-start.current;if(Math.abs(delta)>45)move(delta<0?1:-1)}}>
+          <img key={views[idx].src} src={views[idx].src} alt={val('name')+' — '+views[idx].label} className="detail-photo"/>
+          {views.length>1&&<>
+            <button className="photo-control left-3" aria-label={t('पिछला','Previous')} onClick={()=>move(-1)}><ChevronLeft/></button>
+            <button className="photo-control right-3" aria-label={t('अगला','Next')} onClick={()=>move(1)}><ChevronRight/></button>
+          </>}
+          <button className="absolute bottom-3 right-3 icon-button bg-card shadow-sm" aria-label={t('बड़ा देखें','Enlarge')} onClick={()=>Z(true)}><Maximize2 size={20}/></button>
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/70 text-white px-3 py-1 text-sm" aria-live="polite">{idx+1} / {views.length}</span>
+        </div>
+        <p className="text-center text-sm py-3 text-muted-foreground">{views[idx].label}{views.length>1&&' · '+t('अन्य फोटो देखें','Explore other views')}</p>
+        <div className="flex justify-center gap-2">
+          {views.map((v,i)=><button key={i} aria-pressed={idx===i} onClick={()=>I(i)} className={'view-thumb '+(idx===i?'active-thumb':'')}><img src={v.src} alt=""/><span>{v.label}</span></button>)}
+        </div>
+      </section>
+      <section className="p-5 sm:p-7">
+        <span className="detail-category">{val('category')}</span>
+        <div className="flex items-start justify-between gap-3 mt-3"><h1 className="text-3xl font-bold tracking-tight">{val('name')}</h1><Button variant="outline" className="icon-button" aria-label={t('शेयर','Share')} onClick={share}><Share2 size={20}/></Button></div>
+        {shared&&<p role="status" className="text-sm text-primary mt-2">{t('लिंक कॉपी हुआ','Link copied')}</p>}
+        <p className="text-sm text-muted-foreground mt-2 break-all">{t('डिज़ाइन नंबर','Design ID')}: {d._id}</p>
+        { (d.description||d.descriptionHi) && <><h2 className="font-semibold mt-7">{t('डिज़ाइन के बारे में','About this design')}</h2><p className="mt-2 leading-relaxed text-muted-foreground">{val('description')}</p></>}
+        <dl className="mt-6">
+          {(['category','neck','back','sleeve','fabric','work'] as const).filter(k=>d[k]||(hi&&d[`${k}Hi`])).map(k=><div key={k} className="flex justify-between items-start gap-4 border-b py-3 last:border-b-0"><dt className="text-muted-foreground">{labels[k]}</dt><dd className="font-semibold text-right">{val(k)}</dd></div>)}
+        </dl>
+      </section>
+    </div>
+    {zoom&&<div role="dialog" aria-modal="true" aria-label={t('बड़ी तस्वीर','Enlarged photo')} className="fixed inset-0 z-[70] bg-black flex flex-col" onKeyDown={e=>{if(e.key==='Escape')Z(false)}}>
+      <button autoFocus className="self-end text-white p-5" aria-label={t('बंद करें','Close')} onClick={()=>Z(false)}><X/></button>
+      <div className="flex-1 overflow-auto"><img src={views[idx].src} alt={views[idx].label} className="min-w-full w-[150%] max-w-none object-contain"/></div>
+    </div>}
+  </main>;
+}
