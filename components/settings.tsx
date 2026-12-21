@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import {useTheme} from 'next-themes';
 import {useEffect,useState} from 'react';
-import {ArrowLeft,Languages,Palette,BookOpen,Download,Sun,Moon,Monitor,ChevronRight} from 'lucide-react';
+import {ArrowLeft,Languages,Palette,BookOpen,Download,Sun,Moon,Monitor,ShieldCheck,ChevronRight} from 'lucide-react';
 import {useLanguage} from './language';
 import {Card} from './ui/card';
 import {Button} from './ui/button';
@@ -31,6 +31,11 @@ export default function SettingsPage(){
       <Card className="p-4 space-y-2 md:col-span-2">
         <Button variant="ghost" className="w-full justify-start" onClick={()=>window.dispatchEvent(new Event('boutique-onboarding'))}><BookOpen size={20}/>{t('ऐप उपयोग गाइड','App introduction')}<ChevronRight className="ml-auto" size={18}/></Button>
         <Button variant="ghost" className="w-full justify-start" onClick={()=>window.dispatchEvent(new Event('boutique-install'))}><Download size={20}/>{t('ऐप इंस्टॉल करें','Install app')}<ChevronRight className="ml-auto" size={18}/></Button>
+        <Button asChild variant="ghost" className="w-full justify-start">
+          <Link href="/admin" prefetch={false}>
+            <ShieldCheck size={20} aria-hidden="true"/>{t("एडमिन डैशबोर्ड","Admin Dashboard")}<ChevronRight className="ml-auto" size={18} aria-hidden="true"/>
+          </Link>
+        </Button>
       </Card>
     </div>
   </main>;
